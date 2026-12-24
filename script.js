@@ -231,3 +231,36 @@ document.getElementById("savePoem").addEventListener("click", () => {
 
 renderPoemList();
 renderCanvas(false);
+
+
+document.getElementById("downloadPng").addEventListener("click", async () => {
+  const btn = document.getElementById("downloadPng");
+  const prevText = btn.textContent;
+  btn.textContent = "СОХРАНЯЮ...";
+
+  // На время рендера прячем рамки safe-guides, если они включены
+  const hadGuides = canvas.classList.contains("show-guides");
+  canvas.classList.remove("show-guides");
+
+  try {
+    // Ждём полной загрузки шрифтов
+    await document.fonts.ready;
+
+    const rendered = await html2canvas(canvas, {
+      scale: 3, // даёт чёткий 1080x1920+ без мыла
+      backgroundColor: getComputedStyle(canvas).backgroundColor,
+      useCORS: true,
+      logging: false
+    });
+
+    const link = document.createElement("a");
+    const title = POEMS[state.poemIndex].title.toLowerCase().replace(/\s+/g, "-");
+    const slide = state.mode === "slide" ? `-${pad(state.slideIndex + 1)}` : "-poster";
+    link.download = `${title}${slide}.png`;
+    link.href = rendered.toDataURL("image/png", 1.0);
+    link.click();
+  } finally {
+    if (hadGuides) canvas.classList.add("show-guides");
+    btn.textContent = prevText;
+  }
+});
