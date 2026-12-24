@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Just Erbol — Студия стихов 9:16</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="workspace">
+    <section class="stage">
+      <div class="canvas" id="canvas" data-theme="obsidian" data-mode="slide" data-align="left">
+        <div class="safe-guides" aria-hidden="true">
+          <div class="guide guide-top">SAFE TOP</div>
+          <div class="guide guide-right">TIKTOK UI</div>
+          <div class="guide guide-bottom">NICK / CAPTION</div>
+        </div>
+
+        <header class="canvas-meta">
+          <span class="meta-index" id="slideIndex">01 / 04</span>
+          <span class="meta-tag" id="canvasTag">АРХИВ 2026</span>
+        </header>
+
+        <div class="canvas-body">
+          <p class="poem-label" id="poemTitle">ОДНА МЫСЛЬ</p>
+          <div class="poem-content" id="poemContent"></div>
+        </div>
+
+        <footer class="canvas-footer">
+          <span class="footer-author" id="authorHandle">@just_erbol</span>
+          <span class="footer-line"></span>
+          <span class="footer-note" id="slideHint">ЛИСТАЙ →</span>
+        </footer>
+      </div>
+
+      <div class="stage-controls">
+        <button class="icon-btn" id="prevSlide" aria-label="Предыдущий слайд">←</button>
+        <div class="dots" id="slideDots"></div>
+        <button class="icon-btn" id="nextSlide" aria-label="Следующий слайд">→</button>
+      </div>
+    </section>
+
+    <aside class="panel" id="controlPanel">
+      <div class="panel-header">
+        <span class="panel-title">СТУДИЯ 9:16</span>
+        <button class="btn-capture" id="toggleCapture">РЕЖИМ СКРИНШОТА</button>
+      </div>
+
+      <div class="control-block">
+        <label class="block-label">ТЕКСТ ИЗ АРХИВА</label>
+        <div class="poem-list" id="poemList"></div>
+      </div>
+
+      <div class="control-block grid-2">
+        <div>
+          <label class="block-label">ФОРМАТ</label>
+          <div class="segmented" id="modeSwitch">
+            <button data-mode="slide" class="active">Слайд</button>
+            <button data-mode="poster">Целиком</button>
+          </div>
+        </div>
+        <div>
+          <label class="block-label">ВЫРАВНИВАНИЕ</label>
+          <div class="segmented" id="alignSwitch">
+            <button data-align="left" class="active">Лево</button>
+            <button data-align="center">Центр</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-block">
+        <label class="block-label">ТЕМА ХОЛСТА</label>
+        <div class="theme-grid" id="themeSwitch">
+          <button data-theme="obsidian" class="active">Обсидиан</button>
+          <button data-theme="paper">Архив</button>
+          <button data-theme="night">Фонарь</button>
+          <button data-theme="graphite">Графит</button>
+          <button data-theme="ash">Пепел</button>
+        </div>
+      </div>
+
+      <div class="control-block grid-2">
+        <div>
+          <label class="block-label" for="handleInput">НИК</label>
+          <input type="text" id="handleInput" value="@just_erbol" maxlength="28">
+        </div>
+        <div>
+          <label class="block-label" for="tagInput">МЕТКА</label>
+          <input type="text" id="tagInput" value="АРХИВ 2026" maxlength="20">
+        </div>
+      </div>
+
+      <div class="control-block toggle-row">
+        <label class="check-label">
+          <input type="checkbox" id="guidesToggle">
+          <span>Показать рамки TikTok UI</span>
+        </label>
+        <button class="text-btn" id="openEditor">+ Свой стих</button>
+      </div>
+    </aside>
+  </main>
+
+  <button class="capture-exit" id="exitCapture">Нажми, чтобы вернуть меню</button>
+
+  <div class="modal-backdrop" id="editorModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <span>ДОБАВИТЬ СВОЙ СТИХ</span>
+        <button class="icon-btn" id="closeEditor" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <label class="block-label" for="newTitle">НАЗВАНИЕ</label>
+        <input type="text" id="newTitle" placeholder="Например: ПОСЛЕДНЯЯ ПРОГУЛКА">
+        <label class="block-label" for="newText">ТЕКСТ (разделяй куплеты пустой строкой)</label>
+        <textarea id="newText" rows="9" placeholder="Первая строка
+Вторая строка
+
+Новый куплет
+Продолжение"></textarea>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-capture" id="savePoem">ДОБАВИТЬ В СТУДИЮ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
